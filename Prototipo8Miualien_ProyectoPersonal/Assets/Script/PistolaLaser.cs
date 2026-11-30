@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class PistolaLaser : MonoBehaviour
 {
@@ -36,8 +37,17 @@ public class PistolaLaser : MonoBehaviour
 
     void Update()
     {
+        // <--- 2. BLOQUE NUEVO AQUÍ (evita disparar en pausa o sobre botones)
+        if (Time.timeScale == 0f) return;
+
         CalcularObjetivoMouse();
         ActualizarMira();
+
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+        {
+            return;
+        }
+        // <--- FIN DEL BLOQUE NUEVO
 
         // Dispara con clic izquierdo del mouse
         if (Input.GetMouseButtonDown(0) && Time.time >= siguienteDisparo)
@@ -116,6 +126,12 @@ public class PistolaLaser : MonoBehaviour
         siguienteDisparo = Time.time + cadenciaEntreTiros;
         disparosRestantes--;
 
+        // Actualiza las bolitas verdes de la pistola en el Canvas
+        if (ControladorUI.instancia != null)
+        {
+            ControladorUI.instancia.ActualizarCargasPistola(disparosRestantes);
+        }
+
         if (prefabLaser != null && puntoDisparo != null)
         {
             Vector3 direccionDisparo = (puntoObjetivoMouse - puntoDisparo.position).normalized;
@@ -127,7 +143,7 @@ public class PistolaLaser : MonoBehaviour
                 transform.rotation = Quaternion.LookRotation(mirarHorizontal);
             }
 
-            // Instancia el láser mirando exactamente hacia el cursor del mouse (inclinándose si el enemigo está abajo)
+            // Instancia el láser mirando exactamente hacia el cursor del mouse
             Quaternion rotacionLaser = Quaternion.LookRotation(direccionDisparo);
             Instantiate(prefabLaser, puntoDisparo.position, rotacionLaser);
         }
@@ -154,6 +170,13 @@ public class PistolaLaser : MonoBehaviour
 
         disparosRestantes = disparosMaximos;
         estaRecargando = false;
+
+        // Vuelve a encender las 3 bolitas verdes en el Canvas al terminar la recarga
+        if (ControladorUI.instancia != null)
+        {
+            ControladorUI.instancia.ActualizarCargasPistola(disparosRestantes);
+        }
+
         Debug.Log("¡Pistola recargada! 3 disparos listos.");
     }
 }

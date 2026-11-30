@@ -6,8 +6,17 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/PantallaInicio.unity
+    guid: e892a1e648bd589498f1448d0a08d33e
+  - enabled: 1
+    path: Assets/Scenes/Instrucciones.unity
+    guid: de945da4c22a7ef4f9973a449863089c
+  - enabled: 1
     path: Assets/Scenes/EscenaDeJuegoMiuAlien.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/PantallaGanaste.unity
+    guid: 52922ef0a82516c4bbcb7f0f036b201a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

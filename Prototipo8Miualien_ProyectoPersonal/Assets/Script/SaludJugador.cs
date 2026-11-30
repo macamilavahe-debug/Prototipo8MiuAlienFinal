@@ -27,6 +27,10 @@ public class SaludJugador : MonoBehaviour
         if (estaMuriendo) return;
 
         vidasActuales -= cantidad;
+
+        if (ControladorUI.instancia != null)
+            ControladorUI.instancia.ActualizarVidas(vidasActuales);
+
         Debug.Log("Vidas restantes: " + vidasActuales);
 
         // Reproduce el sonido de daño sin cortarse
@@ -65,11 +69,18 @@ public class SaludJugador : MonoBehaviour
     void Morir()
     {
         Debug.Log("¡Juego Terminado! Reiniciando nivel...");
+
+        // Suma 1 muerte definitiva antes de que la escena se reinicie
+        if (DatosJuego.instancia != null)
+        {
+            DatosJuego.instancia.RegistrarMuerteDefinitiva();
+        }
+
         // Reinicia la escena actual cuando se pierden las 3 vidas
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
-    // Ayuda temporal de codigo hasta que haga un modelo por separado del acido
+    // Ayuda temporal de codigo hasta que haga un modelo por separado del acido (Ya ni modo se queda asi, falta de tiempo)
     // Detecta el material específico bajo los pies al chocar con la malla
     private void OnCollisionEnter(Collision collision)
     {

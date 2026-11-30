@@ -17,6 +17,9 @@ public class Combustible : MonoBehaviour
 
             Debug.Log("¡Combustible recolectado!");
             // Recordar poner despues un contador de combustible
+            if (ControladorUI.instancia != null)
+                ControladorUI.instancia.SumarCombustible();
+
             Destroy(gameObject); // Hace desaparecer la bolita de combustible cuando la toque
         }
     }
