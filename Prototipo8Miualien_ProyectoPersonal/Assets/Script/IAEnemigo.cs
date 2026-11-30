@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -8,6 +9,7 @@ public class IAEnemigo : MonoBehaviour
     public int danoAtaque = 3;
 
     private NavMeshAgent agente;
+    private bool estaAturdido = false;
 
     void Start()
     {
@@ -26,8 +28,8 @@ public class IAEnemigo : MonoBehaviour
 
     void Update()
     {
-        // Evita errores si algún enemigo queda fuera o debajo de la malla del NavMesh
-        if (jugador == null || agente == null || !agente.isOnNavMesh) return;
+        // Si está aturdido o fuera de la malla del NavMesh, no persigue al jugador
+        if (estaAturdido || jugador == null || agente == null || !agente.isOnNavMesh) return;
 
         // Calculamos la distancia actual entre el enemigo y el jugador
         float distanciaAlJugador = Vector3.Distance(transform.position, jugador.position);
@@ -44,8 +46,40 @@ public class IAEnemigo : MonoBehaviour
         }
     }
 
+    // Método público que llama el ProyectilLaser al impactar con el enemigo
+    public void Aturdir(float duracion)
+    {
+        if (!estaAturdido)
+        {
+            StartCoroutine(RutinaAturdimiento(duracion));
+        }
+    }
+
+    private IEnumerator RutinaAturdimiento(float duracion)
+    {
+        estaAturdido = true;
+
+        if (agente != null && agente.isOnNavMesh)
+        {
+            agente.isStopped = true;
+            agente.ResetPath();
+        }
+
+        Debug.Log(gameObject.name + " aturdido por " + duracion + " segundos");
+        yield return new WaitForSeconds(duracion);
+
+        if (agente != null && agente.isOnNavMesh)
+        {
+            agente.isStopped = false;
+        }
+
+        estaAturdido = false;
+    }
+
     private void OnCollisionEnter(Collision collision)
     {
+        if (estaAturdido) return; // No hace daño mientras está paralizado
+
         if (collision.gameObject.CompareTag("Player"))
         {
             SaludJugador salud = collision.gameObject.GetComponent<SaludJugador>();
@@ -59,6 +93,8 @@ public class IAEnemigo : MonoBehaviour
     // Se activa si el Collider del Enemigo O del Jugador SÍ tiene 'Is Trigger'
     private void OnTriggerEnter(Collider other)
     {
+        if (estaAturdido) return; // No hace daño mientras está paralizado
+
         if (other.CompareTag("Player"))
         {
             SaludJugador salud = other.GetComponent<SaludJugador>();
