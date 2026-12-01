@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 using TMPro;
 
 public class ControladorUI : MonoBehaviour
@@ -53,6 +54,24 @@ public class ControladorUI : MonoBehaviour
         if (DatosJuego.instancia != null && textoTiempo != null)
         {
             textoTiempo.text = "TIEMPO: " + DatosJuego.instancia.ObtenerTiempoFormateado();
+        }
+
+        if (Keyboard.current != null)
+        {
+            // Pausa o reanuda con la tecla P
+            if (Keyboard.current.pKey.wasPressedThisFrame)
+            {
+                AlternarPausa();
+            }
+
+            // Abre o cierra el panel de información con la tecla Tab
+            if (Keyboard.current.tabKey.wasPressedThisFrame)
+            {
+                if (panelInfo != null && panelInfo.activeSelf)
+                    CerrarPanelInfo();
+                else
+                    AbrirPanelInfo();
+            }
         }
     }
 
