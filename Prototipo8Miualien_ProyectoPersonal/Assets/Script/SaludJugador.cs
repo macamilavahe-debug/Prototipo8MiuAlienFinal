@@ -22,6 +22,7 @@ public class SaludJugador : MonoBehaviour
         fuenteAudio = GetComponent<AudioSource>();
     }
 
+    // ABSTRACCIÓN: Gestiona el flujo de daño, HUD, audio, reaparición o muerte sin exponer los detalles internos
     public void RecibirDano(int cantidad)
     {
         if (estaMuriendo) return;
@@ -93,6 +94,7 @@ public class SaludJugador : MonoBehaviour
         ComprobarMaterialSuelo(collision);
     }
 
+    // ABSTRACCIÓN: Oculta la consulta de rayos, sub-mallas y materiales para devolver solo si hay daño por ácido
     private void ComprobarMaterialSuelo(Collision collision)
     {
         foreach (ContactPoint contacto in collision.contacts)

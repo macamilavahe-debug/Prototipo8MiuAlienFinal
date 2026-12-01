@@ -46,6 +46,21 @@ public class IAEnemigo : MonoBehaviour
         }
     }
 
+    // ABSTRACCIÓN: Método de nivel superior que oculta la validación de aturdimiento y el daño al jugador
+    private void IntentarDanarJugador(GameObject objetivo)
+    {
+        if (estaAturdido) return; // No hace daño mientras está paralizado
+
+        if (objetivo.CompareTag("Player"))
+        {
+            SaludJugador salud = objetivo.GetComponent<SaludJugador>();
+            if (salud != null)
+            {
+                salud.RecibirDano(danoAtaque);
+            }
+        }
+    }
+
     // Método público que llama el ProyectilLaser al impactar con el enemigo
     public void Aturdir(float duracion)
     {
@@ -78,31 +93,13 @@ public class IAEnemigo : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (estaAturdido) return; // No hace daño mientras está paralizado
-
-        if (collision.gameObject.CompareTag("Player"))
-        {
-            SaludJugador salud = collision.gameObject.GetComponent<SaludJugador>();
-            if (salud != null)
-            {
-                salud.RecibirDano(danoAtaque);
-            }
-        }
+        IntentarDanarJugador(collision.gameObject);
     }
 
     // Se activa si el Collider del Enemigo O del Jugador SÍ tiene 'Is Trigger'
     private void OnTriggerEnter(Collider other)
     {
-        if (estaAturdido) return; // No hace daño mientras está paralizado
-
-        if (other.CompareTag("Player"))
-        {
-            SaludJugador salud = other.GetComponent<SaludJugador>();
-            if (salud != null)
-            {
-                salud.RecibirDano(danoAtaque);
-            }
-        }
+        IntentarDanarJugador(other.gameObject);
     }
 
     // Dibuja una esfera roja transparente en la vista Scene para visualizar el rango
