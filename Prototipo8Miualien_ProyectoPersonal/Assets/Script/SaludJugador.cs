@@ -4,7 +4,15 @@ using UnityEngine.SceneManagement;
 public class SaludJugador : MonoBehaviour
 {
     public int vidasMaximas = 3;
-    public int vidasActuales;
+
+    // ENCAPSULACIÓN: Campo privado protegido por una propiedad con get y set validado
+    private int _vidasActuales;
+    public int VidasActuales
+    {
+        get { return _vidasActuales; }
+        set { _vidasActuales = Mathf.Clamp(value, 0, vidasMaximas); }
+    }
+
     public string nombreMaterialDano = "Acido";
 
     [Header("Audio")]
@@ -16,7 +24,7 @@ public class SaludJugador : MonoBehaviour
 
     void Start()
     {
-        vidasActuales = vidasMaximas;
+        VidasActuales = vidasMaximas;
         // Posicion Inicial del Marcianito junto a la nave
         puntoRespawnInicial = transform.position;
         fuenteAudio = GetComponent<AudioSource>();
@@ -27,12 +35,12 @@ public class SaludJugador : MonoBehaviour
     {
         if (estaMuriendo) return;
 
-        vidasActuales -= cantidad;
+        VidasActuales -= cantidad;
 
         if (ControladorUI.instancia != null)
-            ControladorUI.instancia.ActualizarVidas(vidasActuales);
+            ControladorUI.instancia.ActualizarVidas(VidasActuales);
 
-        Debug.Log("Vidas restantes: " + vidasActuales);
+        Debug.Log("Vidas restantes: " + VidasActuales);
 
         // Reproduce el sonido de daño sin cortarse
         if (fuenteAudio != null && sonidoDano != null)
@@ -40,7 +48,7 @@ public class SaludJugador : MonoBehaviour
             fuenteAudio.PlayOneShot(sonidoDano);
         }
 
-        if (vidasActuales <= 0)
+        if (VidasActuales <= 0)
         {
             estaMuriendo = true;
             // Espera 0.3 segundos para que alcance a escucharse el golpe antes de reiniciar
