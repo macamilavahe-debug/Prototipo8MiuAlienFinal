@@ -5204,10 +5204,10 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 2441221603608293945, guid: 8d0eb38f0dbf6a64bb7490d5772f1d24, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 569873114}
+      addedObject: {fileID: 569873113}
     - targetCorrespondingSourceObject: {fileID: 2441221603608293945, guid: 8d0eb38f0dbf6a64bb7490d5772f1d24, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 569873113}
+      addedObject: {fileID: 569873114}
   m_SourcePrefab: {fileID: 100100000, guid: 8d0eb38f0dbf6a64bb7490d5772f1d24, type: 3}
 --- !u!4 &569873111 stripped
 Transform:
@@ -5250,12 +5250,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 569873112}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b0d01f96c818664793c82089f28bcc1, type: 3}
+  m_Script: {fileID: 11500000, guid: 79c6e93e4cb4dc4489936d037da721e6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::IAEnemigo
-  jugador: {fileID: 2048018490895757825}
+  m_EditorClassIdentifier: Assembly-CSharp::EnemigoChiquito
+  jugador: {fileID: 0}
   rangoDeteccion: 10
-  danoAtaque: 3
+  danoAtaque: 1
+  multiplicadorVelocidad: 1.3
 --- !u!1 &575840836
 GameObject:
   m_ObjectHideFlags: 0
@@ -5609,7 +5610,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
   vidasMaximas: 3
-  vidasActuales: 0
   nombreMaterialDano: Acido
   sonidoDano: {fileID: 0}
 --- !u!1 &642663485 stripped
@@ -16868,10 +16868,10 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 2441221603608293945, guid: 8d0eb38f0dbf6a64bb7490d5772f1d24, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1784330457}
+      addedObject: {fileID: 1784330456}
     - targetCorrespondingSourceObject: {fileID: 2441221603608293945, guid: 8d0eb38f0dbf6a64bb7490d5772f1d24, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1784330456}
+      addedObject: {fileID: 1784330457}
   m_SourcePrefab: {fileID: 100100000, guid: 8d0eb38f0dbf6a64bb7490d5772f1d24, type: 3}
 --- !u!1 &1784330454 stripped
 GameObject:
@@ -16914,12 +16914,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 1784330454}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7b0d01f96c818664793c82089f28bcc1, type: 3}
+  m_Script: {fileID: 11500000, guid: 79c6e93e4cb4dc4489936d037da721e6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::IAEnemigo
+  m_EditorClassIdentifier: Assembly-CSharp::EnemigoChiquito
   jugador: {fileID: 2048018490895757825}
   rangoDeteccion: 10
-  danoAtaque: 3
+  danoAtaque: 1
+  multiplicadorVelocidad: 1.3
 --- !u!1 &1811526942 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8039269629674871522, guid: 2f813b3928a47e240963a896013efac4, type: 3}

@@ -8,10 +8,12 @@ public class IAEnemigo : MonoBehaviour
     public float rangoDeteccion = 10f; // Distancia en metros a la que detecta al jugador
     public int danoAtaque = 3;
 
-    private NavMeshAgent agente;
-    private bool estaAturdido = false;
+    // HERENCIA: 'protected' permite que EnemigoChiquito y EnemigoGrande accedan a estos campos
+    protected NavMeshAgent agente;
+    protected bool estaAturdido = false;
 
-    void Start()
+    // HERENCIA + POLIMORFISMO: 'virtual' permite que las clases hijas amplíen Start() con 'override'
+    protected virtual void Start()
     {
         agente = GetComponent<NavMeshAgent>();
 
@@ -46,8 +48,8 @@ public class IAEnemigo : MonoBehaviour
         }
     }
 
-    // ABSTRACCIÓN: Método de nivel superior que oculta la validación de aturdimiento y el daño al jugador
-    private void IntentarDanarJugador(GameObject objetivo)
+    // ABSTRACCIÓN + POLIMORFISMO: Método base virtual que las hijas sobrescriben para cambiar su ataque
+    protected virtual void IntentarDanarJugador(GameObject objetivo)
     {
         if (estaAturdido) return; // No hace daño mientras está paralizado
 
